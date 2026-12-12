@@ -7,6 +7,7 @@ work=$(mktemp -d)
 server_pid=
 cleanup() {
   if [[ -n "$server_pid" ]]; then
+    # timeout forwards TERM to Apache and escalates if Apache does not exit.
     kill "$server_pid" 2>/dev/null || true
     wait "$server_pid" 2>/dev/null || true
   fi
@@ -15,8 +16,9 @@ cleanup() {
 trap cleanup EXIT
 
 chmod 0755 "$work"
-mkdir "$work/www"
+mkdir -m 0755 "$work/www"
 printf '%s\n' 'GetPatched Apache package smoke test' > "$work/www/test.txt"
+chmod 0644 "$work/www/test.txt"
 cat > "$work/httpd.conf" <<CONFIG
 ServerRoot "$work"
 ServerName localhost
@@ -33,7 +35,7 @@ DocumentRoot "$work/www"
 </Directory>
 CONFIG
 
-/usr/sbin/apache2 -f "$work/httpd.conf" -DFOREGROUND &
+timeout --kill-after=3s 30s /usr/sbin/apache2 -f "$work/httpd.conf" -DFOREGROUND &
 server_pid=$!
 
 if ! status=$(curl --noproxy '*' --silent --show-error --connect-timeout 1 \
