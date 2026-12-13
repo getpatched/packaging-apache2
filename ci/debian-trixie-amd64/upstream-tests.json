@@ -2,16 +2,21 @@
   "schemaVersion": 1,
   "suites": [
     {
-      "name": "Apache cache directive expectations",
+      "name": "Apache core request limit parser",
       "command": [
         "python3",
         "-m",
         "pytest",
         "-q",
         "--noconftest",
-        "test/test_config_off_t_marks.py"
+        "-p",
+        "no:cacheprovider",
+        "/recipe/ci/debian-trixie-amd64/test_httpd.py"
       ],
-      "setup": false,
+      "env": {
+        "PYTHONPATH": "/build/source/test",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
       "timeoutSeconds": 300
     }
   ]
