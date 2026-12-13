@@ -1,0 +1,4 @@
+python3-pytest
+python3-cryptography
+python3-requests
+python3-h2

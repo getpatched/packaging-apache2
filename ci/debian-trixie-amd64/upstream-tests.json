@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "suites": [
+    {
+      "name": "Apache core request limit parser",
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "--noconftest",
+        "-p",
+        "no:cacheprovider",
+        "/recipe/ci/debian-trixie-amd64/test_httpd.py"
+      ],
+      "env": {
+        "PYTHONPATH": "/build/source/test",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "timeoutSeconds": 300
+    }
+  ]
+}
